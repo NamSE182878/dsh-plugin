@@ -7,6 +7,7 @@ Khi một plugin đã ổn, nó được **phát hành sang repo GitHub riêng**
 | Plugin | Làm gì | Link cài |
 |---|---|---|
 | [dsh-session-delete](plugins/dsh-session-delete) | Thêm nút **Delete session** màu đỏ vào menu ⋯ của từng đoạn chat (chuyển vào Recycle Bin). Có thêm tool cho agent để dọn session còn sót. | https://github.com/NamSE182878/dsh-session-delete |
+| [dsh-ai-shortfilm](plugins/dsh-ai-shortfilm) | Làm phim ngắn TikTok về nhân vật AI gốc: kịch bản (bạn sửa trực tiếp), ảnh/clip qua fal.ai bằng key của bạn, dựng video 9:16 có phụ đề và nhãn AI, kiểm tra tuân thủ pháp lý trước khi đăng. | chưa phát hành |
 
 ## Người dùng cài plugin thế nào
 1. DSH → **Plugins** → cài từ Git.
