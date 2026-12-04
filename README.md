@@ -7,7 +7,15 @@ Các plugin cá nhân cho [DeepSeek Harness](https://github.com/deepseek-ai/deep
 | [dsh-cleanup](plugins/dsh-cleanup) | Thêm nút **Delete session** màu đỏ vào menu ⋯ của từng đoạn chat (chuyển vào Recycle Bin). Có thêm tool cho agent để dọn session còn sót. | 0.2.0 |
 
 ## Cài một plugin vào DSH
-Trong `~/.dsh/profiles/desktop/package.json`:
+**Qua giao diện (Plugins → cài từ Git):** dán link có kèm thư mục con của plugin, ví dụ:
+
+```
+https://github.com/NamSE182878/dsh-plugin.git#path:/plugins/dsh-cleanup
+```
+
+> Không dán link gốc `https://github.com/NamSE182878/dsh-plugin.git`. Gốc repo chỉ là nơi chứa các plugin, không phải plugin, nên DSH sẽ báo "This package declares no bundle".
+
+**Hoặc sửa tay** `~/.dsh/profiles/desktop/package.json`:
 
 ```jsonc
 "dependencies": {
