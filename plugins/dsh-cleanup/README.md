@@ -7,7 +7,7 @@ Xoá đoạn chat trong DeepSeek Harness (DSH) cho gọn: bản thân DSH chỉ 
 - Khi bấm, một hộp thoại hiện tên đoạn chat để bạn xác nhận.
 - Sau khi xác nhận, thư mục chat và file cache của nó được chuyển vào **Recycle Bin**. Đoạn chat biến mất khỏi danh sách ngay, không cần khởi động lại DSH.
 - Xoá được cả chat còn nằm trong workspace, không cần Archive trước.
-- Nút bị **khoá (mờ)** khi chat đang chạy hoặc đang mở trên màn hình. Muốn xoá chat đang mở thì mở một chat khác trước. Ngoài ra Windows cũng khoá file của chat đang hoạt động, nên route sẽ trả về lỗi 409 thay vì xoá.
+- Nút chỉ bị **khoá (mờ)** khi chat **đang chạy**. Nếu chat đang mở trên màn hình nhưng không chạy gì, plugin sẽ archive nó trước (DSH tự đóng chat khỏi màn hình), đợi DSH nhả khoá file, rồi mới xoá. Nếu DSH vẫn giữ chat, plugin báo lỗi và chat chỉ bị archive. Khi đó bấm Delete lại sau giây lát.
 
 ## 2. Tool cho agent (dọn hàng loạt)
 | Tool | Tác động |

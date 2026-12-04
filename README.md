@@ -4,7 +4,7 @@ Các plugin cá nhân cho [DeepSeek Harness](https://github.com/deepseek-ai/deep
 
 | Plugin | Làm gì | Phiên bản |
 |---|---|---|
-| [dsh-cleanup](plugins/dsh-cleanup) | Thêm nút **Delete session** màu đỏ vào menu ⋯ của từng đoạn chat (chuyển vào Recycle Bin). Có thêm tool cho agent để dọn session còn sót. | 0.2.0 |
+| [dsh-cleanup](plugins/dsh-cleanup) | Thêm nút **Delete session** màu đỏ vào menu ⋯ của từng đoạn chat (chuyển vào Recycle Bin). Có thêm tool cho agent để dọn session còn sót. | 0.2.1 |
 
 ## Cài một plugin vào DSH
 **Qua giao diện (Plugins → cài từ Git):** dán link có kèm thư mục con của plugin, ví dụ:
