@@ -19,7 +19,12 @@ Plugin chạy trên Windows, vì việc chuyển file vào Recycle Bin dùng Pow
 - Khi bấm, một hộp thoại hiện tên đoạn chat để bạn xác nhận.
 - Sau khi xác nhận, thư mục chat và file cache của nó được chuyển vào **Recycle Bin**. Đoạn chat biến mất khỏi danh sách ngay, không cần khởi động lại DSH.
 - Xoá được cả chat còn nằm trong workspace, không cần Archive trước.
-- Nút chỉ bị **khoá (mờ)** khi chat **đang chạy**. Nếu chat đang mở trên màn hình nhưng không chạy gì, plugin sẽ archive nó trước (DSH tự đóng chat khỏi màn hình), đợi DSH nhả khoá file, rồi mới xoá. Nếu DSH vẫn giữ chat, plugin báo lỗi và chat chỉ bị archive. Khi đó bấm Delete lại sau giây lát.
+- Nút chỉ bị **khoá (mờ)** khi chat **đang chạy**.
+- Chat đang mở (hoặc đã mở trong lần chạy DSH này) thường vẫn bị DSH giữ file đến khi tắt app. Khi đó plugin:
+  1. archive chat ngay, để chat biến mất khỏi danh sách và không mở lại được;
+  2. ghi chat vào hàng chờ `~/.dsh/namse-session-delete/pending.json`;
+  3. ở **lần mở DSH tiếp theo**, chuyển chat vào Thùng rác trước khi ai kịp mở nó.
+- Muốn huỷ lệnh xoá đang chờ: **bỏ archive** chat đó trước khi khởi động lại DSH. Chat nào không còn archived sẽ được bỏ khỏi hàng chờ.
 
 ## 2. Tool cho agent (dọn hàng loạt)
 | Tool | Tác động |
@@ -46,6 +51,6 @@ Plugin kèm skill `namse-session-cleanup` để hướng dẫn agent dùng hai t
 ```powershell
 npm test
 ```
-Có 15 test, chạy trên một thư mục `.dsh` giả lập.
+Có 21 test, chạy trên một thư mục `.dsh` giả lập.
 
 Mã nguồn được phát triển trong [NamSE182878/dsh-plugin](https://github.com/NamSE182878/dsh-plugin), và được tự động tách sang repo này mỗi lần phát hành.

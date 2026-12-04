@@ -5,6 +5,7 @@
   "description": "Personal DeepSeek Harness plugins",
   "scripts": {
     "test": "node scripts/test-all.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "ship": "node scripts/ship.mjs"
   }
 }

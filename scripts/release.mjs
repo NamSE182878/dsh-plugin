@@ -8,8 +8,8 @@
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
+import { changedSince, root, tagFor } from './version.mjs'
 
-const root = path.resolve(import.meta.dirname, '..')
 const name = process.argv[2]
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim()
 const fail = (msg) => { console.error(`release: ${msg}`); process.exit(1) }
@@ -25,6 +25,13 @@ if (manifest.dsh?.bundle?.patch === undefined) fail('package.json has no dsh.bun
 
 if (git('status', '--porcelain', '--', `plugins/${name}`)) fail(`plugins/${name} has uncommitted changes; commit them first`)
 
+// The same version must never be released twice with different code.
+const tag = tagFor(name, manifest.version)
+const tagExists = git('tag', '--list', tag) !== ''
+if (tagExists && changedSince(name, tag)) {
+  fail(`${tag} was already released with different code; bump "version" (npm run ship does this for you).`)
+}
+
 console.log(`release: ${manifest.name}@${manifest.version} -> ${url}`)
 const commit = git('subtree', 'split', `--prefix=plugins/${name}`)
 console.log(`release: split commit ${commit}`)
@@ -35,4 +42,11 @@ try {
 } catch {
   fail('push was rejected. If the target repo has commits that did not come from this script, pull them in or ask before force-pushing.')
 }
-console.log(`release: done. Install link: ${url.replace(/\.git$/, '')}`)
+// Record the release on this repo so the next `ship` knows what changed since.
+if (!tagExists) {
+  git('tag', tag)
+  try {
+    execFileSync('git', ['push', 'origin', `refs/tags/${tag}`], { cwd: root, stdio: 'inherit', env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } })
+  } catch { console.warn(`release: tag ${tag} created locally but could not be pushed; run: git push origin ${tag}`) }
+}
+console.log(`release: done (${tag}). Install link: ${url.replace(/\.git$/, '')}`)

@@ -32,9 +32,11 @@ window.__ModuleLoader__.load({
             desc: 'Move “{name}” and its cache to the Recycle Bin? The workspace and its code folder are not touched.',
             cancel: 'Cancel', confirm: 'Delete', close: 'Close',
             pending: 'Deleting…', closing: 'Closing the open session…', done: 'Session moved to the Recycle Bin',
+            scheduling: 'Archiving and scheduling the deletion…',
+            scheduled: 'DSH is still holding this chat, so it was archived. It moves to the Recycle Bin the next time DSH starts (unarchive it before then to cancel).',
             running: 'Stop the session before deleting it',
-            openNote: 'This session is open: it will be closed (archived) first, then deleted.',
-            stillLocked: 'DSH is still holding this session. It was archived; try Delete again in a moment.',
+            openNote: 'This chat is open: it will be archived first. If DSH still holds its files, it moves to the Recycle Bin the next time DSH starts.',
+            stillLocked: 'DSH is still holding this session and it could not be archived.',
             failed: 'Could not delete the session',
           },
           vi: {
@@ -43,9 +45,11 @@ window.__ModuleLoader__.load({
             desc: 'Chuyển “{name}” và cache của nó vào Thùng rác? Workspace và thư mục code không bị đụng tới.',
             cancel: 'Huỷ', confirm: 'Xoá', close: 'Đóng',
             pending: 'Đang xoá…', closing: 'Đang đóng đoạn chat đang mở…', done: 'Đã chuyển đoạn chat vào Thùng rác',
+            scheduling: 'Đang archive và hẹn lịch xoá…',
+            scheduled: 'DSH vẫn đang giữ đoạn chat này nên plugin đã archive nó. Chat sẽ được chuyển vào Thùng rác ở lần mở DSH tiếp theo (bỏ archive trước đó nếu muốn huỷ).',
             running: 'Hãy dừng đoạn chat trước khi xoá',
-            openNote: 'Đoạn chat này đang mở: plugin sẽ đóng (archive) nó trước rồi mới xoá.',
-            stillLocked: 'DSH vẫn đang giữ đoạn chat này. Chat đã được archive; hãy bấm Delete lại sau giây lát.',
+            openNote: 'Đoạn chat này đang mở: plugin sẽ archive nó trước. Nếu DSH vẫn giữ file, chat sẽ được chuyển vào Thùng rác ở lần mở DSH tiếp theo.',
+            stillLocked: 'DSH vẫn đang giữ đoạn chat này và không archive được.',
             failed: 'Không xoá được đoạn chat',
           },
         }), 'dsh-session-delete: locale')
@@ -54,7 +58,6 @@ window.__ModuleLoader__.load({
 
         const summaryOf = (id) => ctx.sessions.list.getSnapshot().byId[id]
         const isOpen = (id) => (summaryOf(id)?.retainedBy?.mainView ?? 0) > 0
-        const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
         ctx.effect(() => ctx.contextMenus.register({
           id: 'namse182878.session-delete',
@@ -75,11 +78,11 @@ window.__ModuleLoader__.load({
           },
         }), 'dsh-session-delete: session menu')
 
-        async function postDelete(sessionId) {
+        async function postDelete(sessionId, extra = {}) {
           const response = await fetch(ROUTE, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ sessionId }),
+            body: JSON.stringify({ sessionId, ...extra }),
           })
           let body = null
           try { body = await response.json() } catch { body = null }
@@ -87,30 +90,36 @@ window.__ModuleLoader__.load({
         }
 
         /**
-         * Delete one session. An open (but idle) session is first archived through DSH's own
-         * uiWorkspace.archiveSession, which clears it from the view so DSH releases its file lock;
-         * the Host may release that lock a moment later, so a 409 is retried briefly.
+         * Delete one session. Returns 'trashed' or 'scheduled'.
+         * An open (idle) session is archived first through DSH's own uiWorkspace.archiveSession.
+         * If DSH still holds the files (409), the session is archived — so nothing can reopen it —
+         * and queued; the Host moves it to the Recycle Bin at the next DSH start.
          */
         async function deleteSession(sessionId, onPhase) {
-          let wasOpen = false
+          const ui = ctx.get?.('uiWorkspace')
+          let archived = false
           if (isOpen(sessionId)) {
-            const ui = ctx.get?.('uiWorkspace')
             if (!ui?.archiveSession) throw new Error(t('stillLocked'))
             onPhase('closing')
             await ui.archiveSession(sessionId)
-            wasOpen = true
+            archived = true
           }
           onPhase('pending')
-          const delays = wasOpen ? [0, 400, 800, 1500, 2500] : [0]
-          let last
-          for (const ms of delays) {
-            if (ms) await sleep(ms)
-            last = await postDelete(sessionId)
-            if (last.status !== 409) break
+          let r = await postDelete(sessionId)
+          if (r.status === 409) {
+            onPhase('scheduling')
+            if (!archived) {
+              if (!ui?.archiveSession) throw new Error(t('stillLocked'))
+              await ui.archiveSession(sessionId)
+            }
+            r = await postDelete(sessionId, { schedule: true })
+            if (r.status !== 202) throw new Error(r.error)
+            await ctx.sessions.refresh()
+            return 'scheduled'
           }
-          if (last.status === 409) throw new Error(wasOpen ? t('stillLocked') : last.error)
-          if (last.status !== 200) throw new Error(last.error)
+          if (r.status !== 200) throw new Error(r.error)
           await ctx.sessions.refresh()
+          return 'trashed'
         }
 
         function DeleteDialog() {
@@ -122,9 +131,9 @@ window.__ModuleLoader__.load({
           const close = () => { if (!busy) { setError(null); request.set(null) } }
           const confirm = () => {
             setBusy(true); setError(null)
-            deleteSession(pending.sessionId, setPhase).then(() => {
+            deleteSession(pending.sessionId, setPhase).then((outcome) => {
               setBusy(false); request.set(null)
-              ctx.contextMenus.notify(t('done'), true)
+              ctx.contextMenus.notify(outcome === 'scheduled' ? t('scheduled') : t('done'), true)
             }).catch((reason) => {
               setBusy(false)
               setError(`${t('failed')}: ${reason instanceof Error ? reason.message : String(reason)}`)

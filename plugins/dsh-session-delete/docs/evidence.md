@@ -4,8 +4,9 @@
 - `npm test`: 14/14 pass, using a fake `.dsh`. Coverage:
   - scan categories;
   - tool confirm and cancel;
-  - the route: deletes one session plus its cache, falls back to searching for the folder, rejects a location outside `sessions` (403), treats a locked session as 409, validates method, body and id;
-  - the client: the menu item is red, uses the trash icon, comes after Archive, and is disabled when the chat is running or open;
+  - the route: deletes one session plus its cache, falls back to searching for the folder, rejects a location outside `sessions` (403), treats a locked session as 409 `{locked:true}`, queues it with `schedule:true` (202, deduped, files untouched), validates method, body and id;
+  - the pending queue: at startup archived sessions are trashed, unarchived ones are cancelled, still-locked ones are kept, an empty queue removes the file;
+  - the client: the menu item is red, uses the trash icon, comes after Archive, and is disabled only while the chat is running; an open chat is archived first, and a chat DSH still holds is archived and scheduled for the next start;
   - registration of tools, skill and route.
 - `moveToRecycleBin` ran for real on a temporary folder: `ok: true`.
 - `namse_session_scan` ran read-only against the real `~/.dsh`.

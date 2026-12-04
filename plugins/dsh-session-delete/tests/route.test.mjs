@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { createDeleteHandler } from '../src/route.js'
+import { readPending } from '../src/queue.js'
 
 const ID = 'session-77777777-7777-7777-7777-777777777777'
 
@@ -60,6 +61,20 @@ test('reports a locked (live) session as 409', async () => {
   const trash = async (paths) => paths.map((p) => ({ path: p, ok: false, error: 'in use' }))
   const res = await createDeleteHandler({ root, trash })(post({ sessionId: ID }))
   assert.equal(res.status, 409)
+  assert.equal((await res.json()).locked, true)
+})
+
+test('schedule: true queues the session (once) without touching its files', async () => {
+  const { root, dir } = fixture()
+  const queueFile = path.join(root, 'namse-session-delete', 'pending.json')
+  const handler = createDeleteHandler({ root, queueFile, trash: async () => { throw new Error('must not run') } })
+  for (let i = 0; i < 2; i++) {
+    const res = await handler(post({ sessionId: ID, schedule: true }))
+    assert.equal(res.status, 202)
+    assert.equal((await res.json()).scheduled, true)
+  }
+  assert.deepEqual(readPending(queueFile).map((e) => e.sessionId), [ID])
+  assert.ok(fs.existsSync(dir))
 })
 
 test('validates method, body and id', async () => {
