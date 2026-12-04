@@ -20,7 +20,7 @@ const ids = {
 }
 
 function fixture() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-cleanup-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-session-delete-'))
   const ws = path.join(root, 'proj-live')
   const gone = path.join(root, 'proj-gone')
   fs.mkdirSync(ws); fs.mkdirSync(gone)
@@ -126,8 +126,8 @@ test('plugin registers both tools and the skill', () => {
     effect: (fn) => fn(),
     get: () => undefined,
   })
-  assert.deepEqual(registered, ['dsh_cleanup_scan', 'dsh_cleanup_trash'])
-  assert.deepEqual(skills, ['dsh-cleanup'])
-  assert.deepEqual(routes.map((r) => [r.path, r.methods]), [['/api/dsh-cleanup.delete', ['POST']]])
+  assert.deepEqual(registered, ['namse_session_scan', 'namse_session_trash'])
+  assert.deepEqual(skills, ['namse-session-cleanup'])
+  assert.deepEqual(routes.map((r) => [r.path, r.methods]), [['/api/namse182878-session-delete.delete', ['POST']]])
   assert.deepEqual(plugin.inject, ['tools', 'userQuestions', 'skills', 'connection'])
 })

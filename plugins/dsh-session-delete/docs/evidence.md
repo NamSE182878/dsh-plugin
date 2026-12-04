@@ -8,7 +8,7 @@
   - the client: the menu item is red, uses the trash icon, comes after Archive, and is disabled when the chat is running or open;
   - registration of tools, skill and route.
 - `moveToRecycleBin` ran for real on a temporary folder: `ok: true`.
-- `dsh_cleanup_scan` ran read-only against the real `~/.dsh`.
+- `namse_session_scan` ran read-only against the real `~/.dsh`.
 
 ## API contracts read from the installed DSH 0.2.2-rc.5 source (inside `app.asar`)
 - `dsh-client-ui-context-menu/src/client/types.ts`: `ContextMenus.register(MenuContribution)`, `MenuAction { danger, icon, disabled, afterContent, run }`, `notify()`.
@@ -25,4 +25,4 @@
 - `@deepseek-ai/dsh-client-ui-primitives` is compiled into each native plugin and is not a module that can be required. `client.js` therefore falls back to its own dialog, and the look may differ slightly from native dialogs.
 
 ## Install path verified
-- `pnpm add github:NamSE182878/dsh-plugin#path:/plugins/dsh-cleanup` using DSH's own pnpm 11.28.5, run in a temporary folder: installed `@local/dsh-cleanup 0.2.0` with every file present.
+- `pnpm add github:NamSE182878/dsh-plugin#path:/plugins/dsh-session-delete` using DSH's own pnpm 11.28.5, run in a temporary folder: installed `@namse182878/dsh-session-delete 0.2.0` with every file present.

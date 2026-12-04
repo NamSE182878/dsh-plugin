@@ -19,7 +19,7 @@ function fixture() {
   return { root, dir }
 }
 
-const post = (body) => new Request('http://host/api/dsh-cleanup.delete', {
+const post = (body) => new Request('http://host/api/namse182878-session-delete.delete', {
   method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body),
 })
 const removingTrash = (log) => async (paths) => paths.map((p) => { log.push(p); fs.rmSync(p, { recursive: true }); return { path: p, ok: true } })

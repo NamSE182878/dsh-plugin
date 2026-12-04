@@ -34,7 +34,7 @@ const fakeRequire = (spec) => {
 
 test('registers a red Delete session item and the overlay dialog', async () => {
   const reg = await loadClient()
-  assert.equal(reg.id, '@local/dsh-cleanup')
+  assert.equal(reg.id, '@namse182878/dsh-session-delete')
   const plugin = reg.factory(fakeRequire)
   assert.deepEqual(plugin.inject, ['contextMenus', 'slots', 'sessions', 'locale'])
   const f = fakeCtx({ [ID]: { running: false, retainedBy: {} } })
@@ -98,7 +98,7 @@ test('deleting the open session archives it first, retries while locked, then re
   findButton(tree, 'confirm').props.onClick()
   for (let i = 0; i < 40 && f.notices.length === 0; i++) await new Promise((r) => setTimeout(r, 50))
   assert.deepEqual(calls.map((c) => c[0]), ['archive', 'fetch', 'fetch'])
-  assert.equal(calls[1][1], 'api/dsh-cleanup.delete')
+  assert.equal(calls[1][1], 'api/namse182878-session-delete.delete')
   assert.equal(f.refreshed(), 1)
   assert.deepEqual(f.notices, [['done', true]])
 })

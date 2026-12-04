@@ -1,0 +1,3 @@
+- insert:
+    - id: namse182878-session-delete
+      name: '@namse182878/dsh-session-delete'

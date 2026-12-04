@@ -51,7 +51,7 @@ const sessionSchema = {
  */
 export function createTools({ root, userQuestions, trash = moveToRecycleBin, now = Date.now }) {
   const scanTool = {
-    name: 'dsh_cleanup_scan',
+    name: 'namse_session_scan',
     description: 'Chỉ đọc. Liệt kê các session (đoạn chat) DeepSeek Harness còn lưu trên ổ đĩa (~/.dsh/sessions), phân loại archived / ungrouped (workspace đã gỡ) / blank / subagent / in-workspace, kèm dung lượng và cho biết cái nào có thể dọn. Không xoá gì.',
     parameters: {
       type: 'object',
@@ -77,8 +77,8 @@ export function createTools({ root, userQuestions, trash = moveToRecycleBin, now
   }
 
   const trashTool = {
-    name: 'dsh_cleanup_trash',
-    description: 'Chuyển các session đã chọn (theo id lấy từ dsh_cleanup_scan) vào Recycle Bin của Windows: thư mục transcript và file cache của session. Luôn quét lại để kiểm tra, rồi hỏi người dùng xác nhận trước khi làm. Không bao giờ xoá thư mục dự án và không sửa workspace.json.',
+    name: 'namse_session_trash',
+    description: 'Chuyển các session đã chọn (theo id lấy từ namse_session_scan) vào Recycle Bin của Windows: thư mục transcript và file cache của session. Luôn quét lại để kiểm tra, rồi hỏi người dùng xác nhận trước khi làm. Không bao giờ xoá thư mục dự án và không sửa workspace.json.',
     parameters: {
       type: 'object',
       properties: { sessionIds: { type: 'array', items: { type: 'string' }, description: 'Id session cần dọn (tối đa 50)' } },

@@ -6,7 +6,7 @@ import { SESSION_ID } from './scan.js'
 import { assertInside, moveToRecycleBin } from './trash.js'
 
 /** Absolute registration path; the browser calls the document-relative form. */
-export const DELETE_PATH = '/api/dsh-cleanup.delete'
+export const DELETE_PATH = '/api/namse182878-session-delete.delete'
 export const DELETE_ROUTE = DELETE_PATH.slice(1)
 
 const json = (status, body) => new Response(JSON.stringify(body), {

@@ -1,5 +1,5 @@
 {
-  "name": "@local/dsh-cleanup",
+  "name": "@namse182878/dsh-session-delete",
   "version": "0.2.1",
   "private": true,
   "type": "module",
@@ -35,5 +35,10 @@
       ]
     }
   },
-  "description": "Xoá đoạn chat DeepSeek Harness ngay trong menu (vào Recycle Bin) và dọn session còn sót"
+  "description": "Xoá đoạn chat DeepSeek Harness ngay trong menu (vào Recycle Bin) và dọn session còn sót",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NamSE182878/dsh-session-delete.git"
+  },
+  "homepage": "https://github.com/NamSE182878/dsh-session-delete"
 }

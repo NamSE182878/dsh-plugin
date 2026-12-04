@@ -1,12 +1,12 @@
 // Browser half: adds a red "Delete session" item to each session's ⋯ menu, a confirm dialog,
 // and refreshes the session list after the Host moves the session to the Recycle Bin.
 window.__ModuleLoader__.load({
-  id: '@local/dsh-cleanup',
+  id: '@namse182878/dsh-session-delete',
   factory(require) {
     const React = require('react')
     const h = React.createElement
-    const NS = '@local/dsh-cleanup'
-    const ROUTE = 'api/dsh-cleanup.delete'
+    const NS = '@namse182878/dsh-session-delete'
+    const ROUTE = 'api/namse182878-session-delete.delete'
 
     let primitives = null
     try { primitives = require('@deepseek-ai/dsh-client-ui-primitives') } catch { primitives = null }
@@ -48,7 +48,7 @@ window.__ModuleLoader__.load({
             stillLocked: 'DSH vẫn đang giữ đoạn chat này. Chat đã được archive; hãy bấm Delete lại sau giây lát.',
             failed: 'Không xoá được đoạn chat',
           },
-        }), 'dsh-cleanup: locale')
+        }), 'dsh-session-delete: locale')
         const t = ctx.locale.bind(NS)
         const request = createStore(null)
 
@@ -57,7 +57,7 @@ window.__ModuleLoader__.load({
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
         ctx.effect(() => ctx.contextMenus.register({
-          id: 'dsh-cleanup.delete',
+          id: 'namse182878.session-delete',
           target: 'session',
           order: 700,
           observe: () => [ctx.sessions.list, ctx.locale],
@@ -73,7 +73,7 @@ window.__ModuleLoader__.load({
               run: () => { request.set({ sessionId: target.sessionId, displayTitle: target.displayTitle }) },
             }]
           },
-        }), 'dsh-cleanup: session menu')
+        }), 'dsh-session-delete: session menu')
 
         async function postDelete(sessionId) {
           const response = await fetch(ROUTE, {
@@ -157,7 +157,7 @@ window.__ModuleLoader__.load({
               h('button', { type: 'button', disabled: busy, onClick: confirm, style: { color: '#e5484d' } }, t('confirm')))))
         }
 
-        ctx.slots.inject('shell.overlay', () => ctx.slots.register({ name: 'shell.overlay', id: 'dsh-cleanup.delete-dialog' }, DeleteDialog))
+        ctx.slots.inject('shell.overlay', () => ctx.slots.register({ name: 'shell.overlay', id: 'namse182878.session-delete-dialog' }, DeleteDialog))
       },
     }
   },

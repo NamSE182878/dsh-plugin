@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url'
 import { createTools } from './src/tools.js'
 import { createDeleteHandler, DELETE_PATH } from './src/route.js'
 
-export const name = 'dsh-cleanup'
+export const name = 'namse182878-session-delete'
 export const inject = ['tools', 'userQuestions', 'skills', 'connection']
 
-const skillDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'dsh-cleanup')
+const skillDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'skills', 'namse-session-cleanup')
 
 export function loadSkill() {
   const file = path.join(skillDir, 'SKILL.md')
@@ -35,5 +35,5 @@ export function apply(ctx, config = {}) {
     methods: ['POST'],
     requestBody: 'buffered',
     fetch: createDeleteHandler({ root, persistence }),
-  }), 'dsh-cleanup: delete route')
+  }), 'dsh-session-delete: delete route')
 }

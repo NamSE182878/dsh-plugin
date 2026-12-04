@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "dsh-cleanup",
+  "id": "namse182878-session-delete",
   "kind": "plugin",
   "templateKind": "host",
   "template": {
