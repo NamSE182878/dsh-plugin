@@ -23,4 +23,6 @@
 ## Not yet verified
 - The plugin has not been installed into a real DSH: menu display, the dialog, and the list refreshing have not been seen on screen.
 - `@deepseek-ai/dsh-client-ui-primitives` is compiled into each native plugin and is not a module that can be required. `client.js` therefore falls back to its own dialog, and the look may differ slightly from native dialogs.
-- Whether pnpm in DSH accepts a `github:...#path:/plugins/dsh-cleanup` dependency.
+
+## Install path verified
+- `pnpm add github:NamSE182878/dsh-plugin#path:/plugins/dsh-cleanup` using DSH's own pnpm 11.28.5, run in a temporary folder: installed `@local/dsh-cleanup 0.2.0` with every file present.
