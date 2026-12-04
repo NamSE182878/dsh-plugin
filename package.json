@@ -1,0 +1,9 @@
+{
+  "name": "dsh-plugin",
+  "private": true,
+  "type": "module",
+  "description": "Personal DeepSeek Harness plugins",
+  "scripts": {
+    "test": "node scripts/test-all.mjs"
+  }
+}

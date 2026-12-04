@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-cleanup
+      name: '@local/dsh-cleanup'

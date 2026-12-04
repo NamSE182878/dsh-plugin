@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scopeConfirmed": false,
+  "criteria": [
+    {
+      "id": "work-outcome",
+      "required": true,
+      "status": "unverified",
+      "evidence": ""
+    },
+    {
+      "id": "runtime-integration",
+      "required": true,
+      "status": "unverified",
+      "evidence": ""
+    }
+  ]
+}

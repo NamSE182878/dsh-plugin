@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "dsh-cleanup",
+  "kind": "plugin",
+  "templateKind": "host",
+  "template": {
+    "source": "@local/dsh-harness-creator",
+    "version": "0.2.0"
+  },
+  "files": [
+    {
+      "path": "cordis.patch.yml",
+      "sha256": "a85b75f483560b94526e9142091c243cc9e2dc001409c4de8d33ea55a2b16718"
+    },
+    {
+      "path": "docs/evidence.md",
+      "sha256": "9109dcd53c699b000d8b18f971da40dc97913de4c9d504b8803158734eae6c0b"
+    },
+    {
+      "path": "docs/permissions.md",
+      "sha256": "643f119a219fd8c2d9e0ef3f72de3bbc9be4363249ef739159af6e5bc4cd2dc2"
+    },
+    {
+      "path": "index.js",
+      "sha256": "8b3b000b7b1df0b9aec0271e53e9cd798fbfe21672c4c35ac86c6438e97cdb6e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "20268bb1d92833daa578569fcc9ba17bdc331304db12d7bf09e7451b0af7c64a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ef21d9b471fb80a00b9a8e37164312c3ec9c7081c755e548c179f26b3d004135"
+    },
+    {
+      "path": "acceptance.json",
+      "sha256": "0fd27d50b0172aadd8550d2a2657e6b69ffd746ad4ce00ad470fb48572e1fc90"
+    }
+  ],
+  "dependencies": [],
+  "installation": null
+}
